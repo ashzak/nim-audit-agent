@@ -30,6 +30,7 @@ dependencies = [
     "httpx>=0.27.0",
     "fastapi>=0.109.0",
     "uvicorn>=0.27.0",
+    "mcp>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -43,6 +44,7 @@ dev = [
 [project.scripts]
 nim-audit-agent = "nim_audit_agent.cli:app"
 nim-audit-server = "nim_audit_agent.api.server:main"
+nim-audit-mcp = "nim_audit_agent.mcp.server:main"
 
 [project.urls]
 Homepage = "https://github.com/ashzak/nim-audit-agent"

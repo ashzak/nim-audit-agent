@@ -244,6 +244,59 @@ nim-audit-agent/
 └── README.md
 ```
 
+## MCP Server (Model Context Protocol)
+
+nim-audit-agent can run as an MCP server, allowing AI assistants like Claude to use the audit tools directly.
+
+### Configuration for Claude Desktop
+
+Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "nim-audit": {
+      "command": "nim-audit-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Or if using uvx:
+
+```json
+{
+  "mcpServers": {
+    "nim-audit": {
+      "command": "uvx",
+      "args": ["nim-audit-agent", "mcp"]
+    }
+  }
+}
+```
+
+### Available MCP Tools
+
+All 11 audit tools are exposed via MCP:
+- `gpu_compat` - Check GPU compatibility
+- `diff_images` - Compare container versions
+- `analyze_env` - Analyze environment variables
+- `lint_config` - Lint against policies
+- `fingerprint` - Generate behavioral fingerprint
+- `cluster_scan` - Scan Kubernetes cluster
+- And more...
+
+### Running Standalone
+
+```bash
+# Run MCP server directly
+nim-audit-mcp
+
+# Or with Python
+python -m nim_audit_agent.mcp.server
+```
+
 ## Development
 
 ```bash
